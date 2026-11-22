@@ -47,4 +47,4 @@ if ! groups | grep -qw "docker"; then
 fi
 
 # batocera
-git_dir="${HOME}/batocera.linux"; if [[ -d "$git_dir" ]]; then cd "$git_dir"; git pull; cd -; else git clone "https://github.com/batocera-linux/batocera.linux.git" "$git_dir"; fi
+git_clone_or_pull "https://github.com/batocera-linux/batocera.linux.git" "${HOME}/batocera.linux"
