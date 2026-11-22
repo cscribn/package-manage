@@ -8,8 +8,8 @@ cp "${HOME}/.config/dotfiles-misc/bash/bashrc-mac" "${HOME}/.bashrc"
 cp "${HOME}/.config/dotfiles-misc/bash/inputrc-mac" "${HOME}/.inputrc"
 
 # bbedit
-curl -sSLo "${HOME}/Library/Application Support/BBEdit/Language Modules/CSharpLanguageModule.plist" https://luminaryapps.com/code/CSharpLanguageModule.plist
-curl -sSLo "${HOME}/Library/Application Support/BBEdit/Language Modules/PowerShell.plist" https://raw.githubusercontent.com/doug-baer/BBEdit-PowerShell/master/PowerShell.plist
+curl -fsSLo "${HOME}/Library/Application Support/BBEdit/Language Modules/CSharpLanguageModule.plist" https://luminaryapps.com/code/CSharpLanguageModule.plist
+curl -fsSLo "${HOME}/Library/Application Support/BBEdit/Language Modules/PowerShell.plist" https://raw.githubusercontent.com/doug-baer/BBEdit-PowerShell/master/PowerShell.plist
 defaults write com.barebones.bbedit ZoomWindowsInPlace -bool NO
 
 # finder - show all files (launchctl restarts Finder without the TCC popup from killall)
