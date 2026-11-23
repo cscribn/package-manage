@@ -15,7 +15,9 @@ apt_run dist-upgrade -y
 apt_run install bat -y
 
 # blesh
-cd ~ && curl -fsSL https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz | tar xJf - && bash ble-nightly/ble.sh --install ~/.local/share && rm -rf ble-nightly && cd -
+if [ ! -d ~/.local/share/blesh ] || [ "$(find ~/.local/share/blesh -maxdepth 0 -mtime +29)" ]; then
+    cd ~ && curl -fsSL https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz | tar xJf - && bash ble-nightly/ble.sh --install ~/.local/share && rm -rf ble-nightly && cd -
+fi
 
 apt_run install btop -y
 apt_run install curl -y
