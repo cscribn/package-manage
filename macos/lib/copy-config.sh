@@ -7,6 +7,9 @@ git_clone_or_pull "https://github.com/cscribn/dotfiles-misc.git" "${HOME}/.confi
 cp "${HOME}/.config/dotfiles-misc/bash/bashrc-mac" "${HOME}/.bashrc"
 cp "${HOME}/.config/dotfiles-misc/bash/inputrc-mac" "${HOME}/.inputrc"
 
+# blesh
+cp "${HOME}/.config/dotfiles-misc/blesh/blerc" "${HOME}/.blerc"
+
 # bbedit
 curl -fsSLo "${HOME}/Library/Application Support/BBEdit/Language Modules/CSharpLanguageModule.plist" https://luminaryapps.com/code/CSharpLanguageModule.plist
 curl -fsSLo "${HOME}/Library/Application Support/BBEdit/Language Modules/PowerShell.plist" https://raw.githubusercontent.com/doug-baer/BBEdit-PowerShell/master/PowerShell.plist
