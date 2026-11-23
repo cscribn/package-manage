@@ -45,6 +45,3 @@ fi
 if ! groups | grep -qw "docker"; then
     exec sudo -A su -c "$0 $*" "$USER"
 fi
-
-# batocera
-git_clone_or_pull "https://github.com/batocera-linux/batocera.linux.git" "${HOME}/batocera.linux"

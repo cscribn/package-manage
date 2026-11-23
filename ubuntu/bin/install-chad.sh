@@ -1,4 +1,6 @@
 #!/bin/bash
+# Non-package steps (add this last)
+# clone https://github.com/batocera-linux/batocera.linux.git
 
 SCRIPT_NAME="$(basename "${0}")"
 readonly SCRIPT_NAME
