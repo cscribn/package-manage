@@ -110,7 +110,6 @@ brew_install_cask alt-tab
 brew_install_cask antigravity-cli
 brew_install_cask bbedit
 brew_install_cask claude
-brew_ensure_cask cursor
 brew_install_cask dbeaver-community
 brew_install_cask docker-desktop
 brew_ensure_cask firefox
@@ -120,6 +119,7 @@ brew_install_cask github
 brew_ensure_cask google-chrome
 brew_ensure_cask google-chrome@beta
 brew_install_cask gpg-suite
+brew_ensure_cask grok-build
 brew_install_cask hammerspoon
 brew_install_cask hex-fiend
 brew_install_cask iterm2
