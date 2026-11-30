@@ -68,6 +68,7 @@ Install-WinGetPackageClean -Id BurntSushi.ripgrep.MSVC
 Install-WinGetPackageClean -Id Scribus.Scribus
 Install-WinGetPackageClean -Id RandyRants.SharpKeys
 Install-WinGetPackageClean -Id SumatraPDF.SumatraPDF
+Install-WinGetPackageClean -Id ThioJoe.SvgThumbnailExtension
 if (($Output = Install-WinGetPackageClean -Id VideoLAN.VLC) -eq $INSTALLED_OR_UPGRADED) {
     & "C:\Program Files\VideoLAN\VLC\vlc-cache-gen.exe" "C:\Program Files\VideoLAN\VLC\plugins"
 }
