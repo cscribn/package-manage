@@ -36,6 +36,7 @@ python -m pipx ensurepath
 # pipx packages
 if (-not (Ensure-PipxPackage -Package 'ipython')) { exit 1 }
 if (-not (Ensure-PipxPackage -Package 'openai-whisper')) { exit 1 }
+if (-not (Ensure-PipxPackage -Package 'scour')) { exit 1 }
 if (-not (Ensure-PipxPackage -Package 'yt-dlp[default]')) { exit 1 }
 
 # wsl
