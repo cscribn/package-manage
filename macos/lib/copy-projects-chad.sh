@@ -4,7 +4,7 @@
 src="${HOME}/.config/dotfiles-misc/ai/AGENTS.md"
 for dir in "${HOME}/projects"/*/; do
     [[ -d "$dir" ]] || continue
-    [[ "$dir" == */package-mange/ ]] && continue
+    [[ "$dir" == */dotfiles-misc/ ]] && continue
     target="${dir}AGENTS.md"
     if [[ -f "$target" ]]; then
         if [[ "$(shasum -a 256 "$target" | awk '{print $1}')" != "$(shasum -a 256 "$src" | awk '{print $1}')" ]]; then
@@ -56,7 +56,7 @@ dotfiles_skills_dir="${HOME}/.config/dotfiles-misc/.agents/skills"
 ai_pilot_skills_dir="${HOME}/.config/ai-pilot-skills/skills"
 
 find "$HOME/projects" -maxdepth 1 -mindepth 1 -type d | while read -r project_root; do
-    [[ "$project_root" == */package-mange ]] && continue
+    [[ "$project_root" == */dotfiles-misc ]] && continue
     [[ -d "$project_root/.cursor/skills" ]] || continue
     has_changes="false"
     sync_skills_from_src_into_project "$dotfiles_skills_dir" "$project_root" && has_changes="true"
@@ -74,7 +74,7 @@ done
 src_dir="$HOME/.config/dotfiles-misc/requirements"
 md_files=(); while IFS= read -r _md; do md_files+=("$_md"); done < <(find "$src_dir" -maxdepth 1 -type f -name "*.md")
 find "$HOME/projects" -maxdepth 1 -mindepth 1 -type d | while read -r project_root; do
-    [[ "$project_root" == */package-mange ]] && continue
+    [[ "$project_root" == */dotfiles-misc ]] && continue
     [[ -d "$project_root/requirements" ]] || continue
     has_changes="false"
     for src in "${md_files[@]}"; do
