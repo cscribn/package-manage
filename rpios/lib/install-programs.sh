@@ -9,7 +9,11 @@ sudo apt-get install btop -y
 sudo apt-get install curl -y
 sudo apt-get install fastfetch -y
 sudo apt-get install fzf -y
+
 sudo apt-get install git -y
+git config --global http.sslBackend openssl
+git config --global maintenance.auto true
+
 sudo apt-get install htop -y
 sudo apt-get install lsd -y
 

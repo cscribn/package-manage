@@ -10,6 +10,7 @@ function prompt {}
 Install-WinGetPackageClean -Id cURL.cURL
 if (($Output = Install-WinGetPackageClean -Id Git.Git) -eq $INSTALLED_OR_UPGRADED) {
     git config --global http.sslBackend openssl
+    git config --global maintenance.auto true
 }
 Write-Output $Output
 Install-WinGetPackageClean -Id 7zip.7zip

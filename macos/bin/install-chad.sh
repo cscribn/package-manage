@@ -57,8 +57,12 @@ brew_install_formula ffmpeg
 brew_install_formula fzf
 brew_install_formula gh
 brew_install_formula gifsicle
+
 brew_install_formula git
+git config --global http.sslBackend openssl
+git config --global maintenance.auto true
 brew_install_formula git-lfs; git lfs install
+
 brew_install_formula gradle
 brew_install_formula granted
 brew_install_formula helm

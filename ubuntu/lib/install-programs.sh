@@ -24,7 +24,11 @@ apt_run install curl -y
 apt_run install fastfetch -y
 sudo -A snap refresh firefox
 apt_run install fzf -y
+
 apt_run install git -y
+git config --global http.sslBackend openssl
+git config --global maintenance.auto true
+
 apt_run install htop -y
 apt_run install jq -y
 apt_run install lsd -y
