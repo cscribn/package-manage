@@ -434,6 +434,16 @@ function Remove-OldWinGetPackageVersions {
     }
 }
 
+function Test-WinGetProtectedPackageId {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$Id
+    )
+
+    return $Id.Trim() -ieq '8wekyb3d8bbwe'
+}
+
 function Install-WinGetPackageClean {
     [CmdletBinding()]
     param(
@@ -450,6 +460,11 @@ function Install-WinGetPackageClean {
 
     Set-StrictMode -Version 2.0
     $ErrorActionPreference = 'Stop'
+
+    if (Test-WinGetProtectedPackageId -Id $Id) {
+        throw "Refusing to process protected package ID '$($Id.Trim())'. This is a Microsoft publisher identifier, not a WinGet package ID."
+    }
+
     $didInstallOrUpgrade = $false
     $preInstallPackages = @()
 

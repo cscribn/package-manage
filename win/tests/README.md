@@ -1,6 +1,6 @@
 # Winget test collection
 
-This directory holds two intentionally different workflows.
+This directory holds intentionally different workflows.
 
 ## Manual reproduction
 
@@ -17,18 +17,28 @@ These scripts are intentionally narrow and copy-paste friendly. A human can read
 
 ## Pester regression suite
 
-Use the suite in `pester/` for repeatable validation after fixes.
+Use the live winget integration suite in `pester/` for repeatable validation after fixes.
 
 ```powershell
 $env:PACKAGE_MANAGE_ENABLE_WINGET_TESTS = '1'
 Invoke-Pester .\win\tests\pester\WingetUtils.Tests.ps1
 ```
 
+## Offline safety tests
+
+Run the package ID safety tests without touching the local winget installation.
+
+```powershell
+Invoke-Pester .\win\tests\pester\WingetUtils.Safety.Tests.ps1
+```
+
+These tests verify that protected publisher IDs are refused before any winget command runs.
+
 ## Naming
 
 - `manual-repro/` = exact reproduction of a failing command from the log
-- `pester/` = automated regression coverage of the same scenario set
+- `pester/` = automated regression and safety coverage
 
 ## Notes
 
-These are real winget integration tests that touch the local machine. Run them deliberately and treat failures as regression candidates for the logic in `win/src/Private/WingetUtils.psm1`.
+The live tests in `WingetUtils.Tests.ps1` touch the local machine. Run them deliberately and treat failures as regression candidates for the logic in `win/src/Private/WingetUtils.psm1`. The safety tests in `WingetUtils.Safety.Tests.ps1` are offline and do not invoke winget.

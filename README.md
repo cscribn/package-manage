@@ -232,3 +232,7 @@ dir -r | Unblock-File
 ```
 
 Run all scripts using PowerShell Core
+
+### WinGet package ID safety
+
+`Install-WinGetPackageClean` refuses the protected Microsoft publisher identifier `8wekyb3d8bbwe` (case-insensitive, surrounding whitespace ignored) with a terminating error before invoking winget. Use a valid WinGet package ID instead.
