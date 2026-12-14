@@ -233,6 +233,10 @@ dir -r | Unblock-File
 
 Run all scripts using PowerShell Core
 
+### Microsoft Store apps
+
+`Install-StoreAppPackage` in `win/src/Private/StoreAppUtils.psm1` installs and updates Microsoft Store products that are not exposed through the winget `msstore` source, such as Microsoft Solitaire Collection (`9WZDNCRFHWD2`, SKU `0010`). It runs through `AppInstallManager` in Windows PowerShell and must run in the non-elevated WinGet workflow so the package is registered for the current user.
+
 ### WinGet package ID safety
 
 `Install-WinGetPackageClean` refuses the protected Microsoft publisher identifier `8wekyb3d8bbwe` (case-insensitive, surrounding whitespace ignored) with a terminating error before invoking winget. Use a valid WinGet package ID instead.

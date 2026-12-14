@@ -2,8 +2,6 @@
 $Global:InformationPreference = 'Continue'
 
 # appx
-Get-AppxPackage Microsoft.MicrosoftSolitaireCollection | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml" }
-
 function Remove-AppxPackagesFromSession {
     param(
         [Parameter(Mandatory=$true)]
