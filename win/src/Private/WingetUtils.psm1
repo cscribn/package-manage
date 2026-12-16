@@ -299,11 +299,16 @@ function Invoke-WinGetUninstall {
         [string]$Id,
 
         [Parameter(Mandatory=$false)]
+        [string]$Version,
+
+        [Parameter(Mandatory=$false)]
         [switch]$AllVersions
     )
 
     $commandArguments = @('uninstall', '-e', '--accept-source-agreements', '--id', $Id)
-    if ($AllVersions) {
+    if ($Version) {
+        $commandArguments += @('--version', $Version)
+    } elseif ($AllVersions) {
         $commandArguments += '--all-versions'
     }
 
@@ -403,6 +408,57 @@ function Get-WinGetInstalledPackagesForCleanup {
     return @($uniquePackages)
 }
 
+function Test-WinGetVersionOlder {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$Version,
+
+        [Parameter(Mandatory=$true)]
+        [string]$ReferenceVersion
+    )
+
+    try {
+        return [version]$Version -lt [version]$ReferenceVersion
+    } catch {
+        return $false
+    }
+}
+
+function Get-WinGetPackagesToRemove {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory=$true)]
+        [object[]]$Installed,
+
+        [Parameter(Mandatory=$true)]
+        [string]$Id,
+
+        [Parameter(Mandatory=$true)]
+        [bool]$IsDynamic
+    )
+
+    $packagesToRemove = @()
+    if ($IsDynamic) {
+        $familyPattern = Get-WinGetPackageFamilyPattern -Id $Id
+        $packagesToRemove = @($Installed | Where-Object {
+            $_.Id -ine $Id -and $_.Id -notlike '*\*' -and $_.Id -like $familyPattern
+        })
+    }
+
+    $targetPackages = @($Installed | Where-Object { $_.Id -ieq $Id })
+    if ($targetPackages.Count -gt 1) {
+        $sortedTarget = @($targetPackages) |
+            Sort-Object -Property @{ Expression = { try { [version](Get-WinGetPackageVersion $_) } catch { [version]'0.0.0.0' } } } -Descending
+        $newestVersion = [string](Get-WinGetPackageVersion $sortedTarget[0])
+        $packagesToRemove += @($sortedTarget | Select-Object -Skip 1 | Where-Object {
+            Test-WinGetVersionOlder -Version ([string](Get-WinGetPackageVersion $_)) -ReferenceVersion $newestVersion
+        })
+    }
+
+    return @($packagesToRemove)
+}
+
 function Remove-OldWinGetPackageVersions {
     [CmdletBinding()]
     param(
@@ -421,13 +477,15 @@ function Remove-OldWinGetPackageVersions {
         return
     }
 
-    $sorted = @($installed) |
-        Sort-Object -Property @{ Expression = { try { [version](Get-WinGetPackageVersion $_) } catch { [version]'0.0.0.0' } } } -Descending
-
-    $packagesToRemove = $sorted | Select-Object -Skip 1
+    $packagesToRemove = Get-WinGetPackagesToRemove -Installed $installed -Id $Id -IsDynamic $IsDynamic
     foreach ($package in $packagesToRemove) {
-        Write-Output "Uninstalling older package version $($package.Id) ($([string](Get-WinGetPackageVersion $package)))."
-        $result = Invoke-WinGetUninstall -Id $package.Id -AllVersions
+        $version = [string](Get-WinGetPackageVersion $package)
+        Write-Output "Uninstalling older package version $($package.Id) ($version)."
+        if ($package.Id -ieq $Id) {
+            $result = Invoke-WinGetUninstall -Id $package.Id -Version $version
+        } else {
+            $result = Invoke-WinGetUninstall -Id $package.Id -AllVersions
+        }
         if (-not $result.Success) {
             Write-Output "Failed to uninstall older package version $($package.Id): ExitCode=$($result.ExitCode) Output=$($result.Output)"
         }

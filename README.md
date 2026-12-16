@@ -240,3 +240,5 @@ Run all scripts using PowerShell Core
 ### WinGet package ID safety
 
 `Install-WinGetPackageClean` refuses the protected Microsoft publisher identifier `8wekyb3d8bbwe` (case-insensitive, surrounding whitespace ignored) with a terminating error before invoking winget. Use a valid WinGet package ID instead.
+
+After install, `Install-WinGetPackageClean` removes older versions of the installed package by specifying the exact old version (`winget uninstall --version`), so the newly installed version remains present. Stale package IDs from dynamic or unknown resolution that match the target family pattern are removed with `--all-versions`; the resolved target ID and companion `MSIX\...` packages are never removed.

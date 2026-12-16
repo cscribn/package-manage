@@ -34,6 +34,16 @@ Invoke-Pester .\win\tests\pester\WingetUtils.Safety.Tests.ps1
 
 These tests verify that protected publisher IDs are refused before any winget command runs.
 
+## Offline cleanup tests
+
+Run the older-version cleanup tests without touching the local winget installation.
+
+```powershell
+Invoke-Pester .\win\tests\pester\WingetUtils.Cleanup.Tests.ps1
+```
+
+These tests verify that same-ID older versions use version-specific uninstall, the target package is retained, and uncomparable versions are not removed.
+
 ## Store app helper tests
 
 Run the Microsoft Store install helper tests without installing a package.
