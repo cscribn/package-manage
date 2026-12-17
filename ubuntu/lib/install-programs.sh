@@ -20,7 +20,6 @@ sudo -A snap refresh firefox
 apt_run install fzf -y
 
 apt_run install git -y
-git config --global http.sslBackend openssl
 git config --global maintenance.auto true
 
 apt_run install htop -y
