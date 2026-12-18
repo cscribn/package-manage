@@ -2,6 +2,7 @@
 # awesome duplicate photo finder
 # backblaze
 # krita generative AI - https://github.com/Acly/krita-ai-diffusion
+# microsoft solitaire
 # scansnap
 # silhouette studio
 

@@ -44,16 +44,6 @@ Invoke-Pester .\win\tests\pester\WingetUtils.Cleanup.Tests.ps1
 
 These tests verify that same-ID older versions use version-specific uninstall, the target package is retained, and uncomparable versions are not removed.
 
-## Store app helper tests
-
-Run the Microsoft Store install helper tests without installing a package.
-
-```powershell
-Invoke-Pester .\win\tests\pester\StoreAppUtils.Tests.ps1
-```
-
-These tests cover install state polling, timeout/error handling, and Windows PowerShell session cleanup.
-
 ## Naming
 
 - `manual-repro/` = exact reproduction of a failing command from the log
